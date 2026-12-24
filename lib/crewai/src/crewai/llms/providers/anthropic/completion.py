@@ -879,7 +879,7 @@ class AnthropicCompletion(BaseLLM):
             return {}
         try:
             parsed = json.loads(arguments)
-        except json.JSONDecodeError:
+        except (json.JSONDecodeError, RecursionError):
             logging.warning(
                 "Could not parse tool call arguments as JSON, sending empty input"
             )
